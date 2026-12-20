@@ -1,10 +1,12 @@
 import { test as base } from '@playwright/test';
-import { PostsClient } from '../../clients/jsonplaceholder/posts.client';
 import { UsersClient } from '../../clients/jsonplaceholder/users.client';
+import { PostsClient } from '../../clients/jsonplaceholder/posts.client';
+import { CommentsClient } from '../../clients/jsonplaceholder/comments.client';
 
 type ApiFixtures = {
   usersClient: UsersClient;
   postsClient: PostsClient;
+  commentsClient: CommentsClient;
 };
 
 export const test = base.extend<ApiFixtures>({
@@ -13,6 +15,9 @@ export const test = base.extend<ApiFixtures>({
   },
   postsClient: async ({ request }, use) => {
     await use(new PostsClient(request));
+  },
+  commentsClient: async ({ request }, use) => {
+    await use(new CommentsClient(request));
   },
 });
 
